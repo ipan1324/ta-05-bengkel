@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BENGKELSIM — Simulasi Bengkel Interaktif (DES)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="brand">
+    <span>BENGKEL</span><b>SIM</b>
+  </header>
+
+  <main class="card" id="showcaseCard">
+    <!-- 5 Atmospheric Scenic Backdrops (dissolving smoothly into warm ivory) -->
+    <div class="bg on" id="bg0" aria-hidden="true">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky0" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8c9789" />
+            <stop offset="55%" stop-color="#b8beae" />
+            <stop offset="100%" stop-color="#eae4d3" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#sky0)" />
+        <path d="M0 320 Q180 210 380 270 T820 190 T1200 120 L1200 520 L0 520 Z" fill="#9ea898" opacity=".65" />
+        <path d="M340 520 Q560 350 760 280 T1200 165 L1200 520 Z" fill="#7c8779" opacity=".55" />
+        <path d="M460 500 C610 420, 620 395, 760 355 C860 326, 730 295, 845 270 C950 248, 1020 225, 1140 190"
+          fill="none" stroke="#ece6d4" stroke-width="18" stroke-linecap="round" opacity=".58" />
+        <path d="M460 500 C610 420, 620 395, 760 355 C860 326, 730 295, 845 270 C950 248, 1020 225, 1140 190"
+          fill="none" stroke="#f8f4e8" stroke-width="5" stroke-linecap="round" opacity=".65" />
+      </svg>
+    </div>
+
+    <div class="bg" id="bg1" aria-hidden="true">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d29c72" />
+            <stop offset="55%" stop-color="#dec1a2" />
+            <stop offset="100%" stop-color="#eae4d3" />
+          </linearGradient>
+          <radialGradient id="glow1" cx="78%" cy="22%" r="48%">
+            <stop offset="0%" stop-color="#fff0d2" stop-opacity=".85" />
+            <stop offset="100%" stop-color="#fff0d2" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#sky1)" />
+        <rect width="1200" height="520" fill="url(#glow1)" />
+        <path d="M0 300 Q260 230 560 280 T1200 220 L1200 520 L0 520 Z" fill="#b78a6a" opacity=".32" />
+        <path d="M180 510 Q600 390 1120 310" fill="none" stroke="#fff3de" stroke-width="14" opacity=".35" />
+      </svg>
+    </div>
+
+    <div class="bg" id="bg2" aria-hidden="true">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6e7e57" />
+            <stop offset="60%" stop-color="#9ca67b" />
+            <stop offset="100%" stop-color="#eae4d3" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#sky2)" />
+        <path d="M0 240 Q320 150 640 230 T1200 170 L1200 520 L0 520 Z" fill="#5e6d4a" opacity=".5" />
+        <path d="M220 490 C480 410, 820 350, 740 245 C680 170, 920 140, 1140 85" fill="none" stroke="#f0d9a3"
+          stroke-width="16" stroke-linecap="round" opacity=".52" />
+        <path d="M220 490 C480 410, 820 350, 740 245 C680 170, 920 140, 1140 85" fill="none" stroke="#fff4d2"
+          stroke-width="4" stroke-linecap="round" opacity=".7" />
+      </svg>
+    </div>
+
+    <div class="bg" id="bg3" aria-hidden="true">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b49e7c" />
+            <stop offset="55%" stop-color="#d2c3a4" />
+            <stop offset="100%" stop-color="#eae4d3" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#sky3)" />
+        <path d="M0 260 L280 175 L540 235 L890 125 L1200 200 L1200 520 L0 520 Z" fill="#9c8767" opacity=".45" />
+        <path d="M360 510 Q700 350 1090 250" fill="none" stroke="#f7efd9" stroke-width="12" opacity=".45" />
+      </svg>
+    </div>
+
+    <div class="bg" id="bg4" aria-hidden="true">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8b8d9f" />
+            <stop offset="58%" stop-color="#bcbbc6" />
+            <stop offset="100%" stop-color="#eae4d3" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#sky4)" />
+        <path d="M0 290 Q340 205 680 265 T1200 185 L1200 520 L0 520 Z" fill="#73758a" opacity=".4" />
+        <path d="M180 480 Q640 365 1130 285" fill="none" stroke="#ffe5ba" stroke-width="8" opacity=".45" />
+      </svg>
+    </div>
+
+    <!-- Top-center subtle emblem inside card (like reference video) -->
+    <div class="card-crest">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L19 5.5V12C19 16.5 15.8 20 12 22C8.2 20 5 16.5 5 12V5.5L12 2Z" />
+        <path d="M9 12h6M12 9v6" />
+      </svg>
+      <span>BENGKEL DES · MODUL 5</span>
+    </div>
+
+    <!-- Left Floating Pill Navigation -->
+    <nav class="nav" aria-label="Navigasi utama">
+      <button class="on" data-tab="0"><span class="dot"></span>Beranda</button>
+      <button data-tab="1"><span class="dot"></span>Simulasi</button>
+      <button data-tab="2"><span class="dot"></span>Grafik</button>
+      <button data-tab="3"><span class="dot"></span>Hitung Manual</button>
+      <button data-tab="4"><span class="dot"></span>Event Log</button>
+
+      <div class="nav-status" id="navStatus">
+        <small>STATUS SIMULASI</small>
+        <b id="navClock">0.0 mnt</b>
+        <span id="navProgress">Siap dijalankan</span>
+      </div>
+    </nav>
+
+    <!-- SCENE 0: BERANDA (Showroom Hero like Video) -->
+    <section class="scene on" data-scene="0">
+      <div class="hero-copy">
+        <h1 id="heroTitle">Simulasi Bengkel</h1>
+        <div class="subyear" id="heroYear">(2 Montir · Event Calendar)</div>
+        <p id="heroDesc">Mobil datang, mendaftar di resepsionis, menunggu montir, diperbaiki secara paralel, lalu
+          membayar di kasir.</p>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="car-wrap is-in" id="heroCarWrap">
+          <svg class="hero-car" id="heroCarSvg" viewBox="0 0 720 230" role="img"
+            aria-label="Ilustrasi Mobil Sport Bengkel">
+            <defs>
+              <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1a1409" stop-opacity="0.38" />
+                <stop offset="70%" stop-color="#1a1409" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#1a1409" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="carBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" id="bodyStopTop" stop-color="#e3223e" />
+                <stop offset="48%" id="bodyStopMid" stop-color="#c8102e" />
+                <stop offset="100%" id="bodyStopBot" stop-color="#7c081a" />
+              </linearGradient>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#dce7ee" />
+                <stop offset="45%" stop-color="#879aa8" />
+                <stop offset="100%" stop-color="#27323b" />
+              </linearGradient>
+              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f2f3f5" />
+                <stop offset="50%" stop-color="#b4bac2" />
+                <stop offset="100%" stop-color="#6b727d" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="360" cy="186" rx="300" ry="18" fill="url(#groundShadow)" />
+            <ellipse cx="188" cy="183" rx="64" ry="8" fill="#000" opacity=".25" />
+            <ellipse cx="534" cy="183" rx="64" ry="8" fill="#000" opacity=".25" />
+
+            <!-- Underbody / chassis shadow -->
+            <path d="M98 158 L628 158 L612 172 L114 172 Z" fill="#181818" />
+
+            <!-- Wheel arches -->
+            <circle cx="188" cy="156" r="52" fill="#121212" />
+            <circle cx="534" cy="156" r="52" fill="#121212" />
+
+            <!-- Rear Aero Spoiler (toggled for sport trims) -->
+            <path id="carSpoiler" d="M84 96 L132 98 L128 106 L88 104 Z" fill="#9c0b22" opacity="0" />
+
+            <!-- Main sculpted fastback silhouette -->
+            <path d="M62 146
+                     C60 128, 72 114, 96 108
+                     L164 96
+                     C210 62, 266 44, 344 44
+                     C404 44, 464 68, 506 96
+                     C568 100, 626 108, 654 124
+                     C664 130, 668 144, 662 156
+                     L606 164
+                     C594 122, 566 106, 534 106
+                     C502 106, 474 122, 462 164
+                     L260 164
+                     C248 122, 220 106, 188 106
+                     C156 106, 128 122, 116 164
+                     L72 158 Z" fill="url(#carBodyGrad)" />
+
+            <!-- Specular upper shoulder highlight -->
+            <path d="M126 108 C205 94, 430 96, 628 119" fill="none" stroke="#ffffff" stroke-opacity=".34"
+              stroke-width="2.5" stroke-linecap="round" />
+            <!-- Rocker sill trim -->
+            <path d="M258 154 L464 154" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" opacity=".75" />
+
+            <!-- Side window glasshouse -->
+            <path d="M206 95
+                     C240 65, 290 54, 348 54
+                     C398 54, 444 72, 478 96
+                     L206 95 Z" fill="url(#glassGrad)" stroke="#1f252b" stroke-width="2.5" />
+            <!-- Window B-pillar & trim -->
+            <path d="M342 54 L334 95" stroke="#181c20" stroke-width="6" />
+            <path d="M262 66 L254 95" stroke="#181c20" stroke-width="3" />
+            <path d="M206 95 C240 65, 290 54, 348 54 C398 54, 444 72, 478 96" fill="none" stroke="#d5dde4"
+              stroke-width="1.6" opacity=".65" />
+
+            <!-- Door seam & handle -->
+            <path d="M268 96 C262 118, 266 142, 274 155" fill="none" stroke="#000" stroke-opacity=".28"
+              stroke-width="1.4" />
+            <path d="M446 96 C452 116, 448 140, 440 155" fill="none" stroke="#000" stroke-opacity=".28"
+              stroke-width="1.4" />
+            <rect x="296" y="109" width="22" height="5" rx="2.5" fill="#d9dfe6" opacity=".85" />
+
+            <!-- Side mirror -->
+            <path d="M448 86 L468 83 C473 83, 475 91, 469 94 L450 94 Z" fill="url(#carBodyGrad)" stroke="#000"
+              stroke-opacity=".2" />
+
+            <!-- Headlight & Taillight -->
+            <ellipse cx="643" cy="120" rx="13" ry="8" transform="rotate(-18 643 120)" fill="#fffbe8" stroke="#c8ced4"
+              stroke-width="2" />
+            <path d="M68 118 L86 115 L84 126 L66 126 Z" fill="#ff3b3b" />
+            <path d="M66 138 L92 140 L90 146 L68 144 Z" fill="#181818" />
+            <!-- Front lower grille -->
+            <path d="M636 144 L662 142 L658 153 L634 154 Z" fill="#161616" />
+
+            <!-- Rear Wheel -->
+            <g class="wheel" id="wheelRear" transform="translate(188,156)">
+              <circle r="43" fill="#1a1a1a" />
+              <circle r="39" fill="none" stroke="#2c2c2c" stroke-width="2" />
+              <circle r="29" fill="url(#rimGrad)" />
+              <circle r="24" fill="#23262b" />
+              <!-- Brake disc & caliper (stationary) -->
+              <circle r="19" fill="#8f969e" />
+              <path d="M9 -14 A17 17 0 0 1 17 -2 L10 0 A10 10 0 0 0 5 -8 Z" fill="#c8102e" />
+              <!-- 5 alloy spokes (spinning) -->
+              <g class="wheel-spin" fill="url(#rimGrad)">
+                <circle r="27" fill="none" stroke="url(#rimGrad)" stroke-width="2" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(72)" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(144)" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(216)" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(288)" />
+                <circle r="7.5" fill="#1d1f22" stroke="#d5d9df" stroke-width="1.5" />
+              </g>
+            </g>
+
+            <!-- Front Wheel -->
+            <g class="wheel" id="wheelFront" transform="translate(534,156)">
+              <circle r="43" fill="#1a1a1a" />
+              <circle r="39" fill="none" stroke="#2c2c2c" stroke-width="2" />
+              <circle r="29" fill="url(#rimGrad)" />
+              <circle r="24" fill="#23262b" />
+              <circle r="19" fill="#8f969e" />
+              <path d="M-16 -4 A17 17 0 0 1 -6 -16 L-3 -9 A10 10 0 0 0 -10 -2 Z" fill="#c8102e" />
+              <g class="wheel-spin" fill="url(#rimGrad)">
+                <circle r="27" fill="none" stroke="url(#rimGrad)" stroke-width="2" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(72)" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(144)" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(216)" />
+                <path d="M-3.5 -27 L3.5 -27 L5 -7 L-5 -7 Z" transform="rotate(288)" />
+                <circle r="7.5" fill="#1d1f22" stroke="#d5d9df" stroke-width="1.5" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="swatches" role="group" aria-label="Pilih warna mobil showroom">
+          <button class="sw on" data-trim="0" title="Merah Klasik"><i
+              style="background:#c8102e"></i><span>Klasik</span></button>
+          <button class="sw" data-trim="1" title="Putih Carrera"><i
+              style="background:#f2f0e8"></i><span>Carrera</span></button>
+          <button class="sw" data-trim="2" title="Perak Turbo"><i
+              style="background:#b7bec6"></i><span>Turbo</span></button>
+          <button class="sw" data-trim="3" title="Kuning Sport"><i
+              style="background:#e3a818"></i><span>Sport</span></button>
+        </div>
+        <button class="cta-primary" id="goSimBtn">▶ Jalankan Simulasi</button>
+      </div>
+    </section>
+
+    <!-- SCENE 1: SIMULASI INTERAKTIF -->
+    <section class="scene r sim" data-scene="1">
+      <div class="scene-top">
+        <div>
+          <h1>Simulasi Interaktif</h1>
+          <p class="scene-sub">Visualisasi antrean &amp; pergerakan mobil real-time berbasis Event Calendar</p>
+        </div>
+        <div class="presets">
+          <button class="preset on" data-preset="std">Standar</button>
+          <button class="preset" data-preset="busy">Jam Sibuk</button>
+          <button class="preset" data-preset="shared">Kasir Gabung</button>
+        </div>
+      </div>
+
+      <div class="param-bar">
+        <label><span>Mobil (N)</span><input id="n" type="number" value="30" min="5" max="200"></label>
+        <label><span>Antar Datang (m)</span><input id="iat" type="number" value="10" min="1" step="0.5"></label>
+        <label><span>Perbaikan (m)</span><input id="rep" type="number" value="15" min="3" step="0.5"></label>
+        <label><span>Seed</span><input id="seed" type="number" value="42"></label>
+        <label class="toggle-pill"><input id="shared" type="checkbox"><span>Kasir = Resepsionis</span></label>
+        <button class="btn-apply" id="applyParams" title="Terapkan parameter baru">Terapkan</button>
+      </div>
+
+      <div class="stage-frame">
+        <canvas id="simCanvas"></canvas>
+        <div class="ticker" id="simTicker">Siap — tekan Jalankan untuk memulai simulasi bengkel</div>
+        <div class="inspector" id="carInspector"></div>
+      </div>
+
+      <div class="play-dock">
+        <div class="dock-btns">
+          <button id="play" class="btn-dark">▶ Jalankan</button>
+          <button id="stepBtn" class="btn-light" title="Maju 1 event berikutnya">⏭ Step</button>
+          <button id="reset" class="btn-light">↺ Reset</button>
+        </div>
+        <div class="scrub-wrap">
+          <input id="simScrub" type="range" min="0" max="100" step="0.1" value="0" aria-label="Timeline simulasi">
+          <span id="scrubLabel">0.0 / 0.0 mnt</span>
+        </div>
+        <div class="spd-pills" role="group" aria-label="Kecepatan simulasi">
+          <button class="spd" data-spd="1">1×</button>
+          <button class="spd on" data-spd="4">4×</button>
+          <button class="spd" data-spd="12">12×</button>
+          <button class="spd" data-spd="0">Instan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: GRAFIK ANALITIK -->
+    <section class="scene r" data-scene="2">
+      <div class="scene-top">
+        <div>
+          <h1>Grafik Analitik</h1>
+          <p class="scene-sub" id="grafikSub">Dinamika antrean, utilitas server, &amp; distribusi waktu sistem</p>
+        </div>
+        <div class="seg-pills" id="chartViewPills">
+          <button class="on" data-cview="grid">Semua (2×2)</button>
+          <button data-cview="queue">Antrean</button>
+          <button data-cview="util">Utilitas</button>
+          <button data-cview="cycle">Per Mobil</button>
+          <button data-cview="hist">Distribusi</button>
+        </div>
+      </div>
+
+      <div class="chart-toolbar">
+        <div class="series-toggles" id="seriesToggles">
+          <button class="stog on" data-ser="qw"><i style="background:#d98218"></i>Ruang Tunggu</button>
+          <button class="stog on" data-ser="qr"><i style="background:#2d7a68"></i>Antri Daftar</button>
+          <button class="stog on" data-ser="qp"><i style="background:#4f5d95"></i>Antri Bayar</button>
+          <button class="stog on" data-ser="sys"><i style="background:#1c1c1c"></i>Dalam Sistem</button>
+        </div>
+        <label class="toggle-pill small"><input id="cmpModeChk" type="checkbox" checked><span>Bandingkan Kasir Terpisah
+            vs Gabung</span></label>
+      </div>
+
+      <div class="charts-grid" id="chartsGrid">
+        <div class="chart-card" data-card="queue">
+          <div class="cc-head"><b>Dinamika Antrean &amp; Sistem vs Waktu</b><small>Arahkan kursor untuk detail
+              clock</small></div>
+          <div class="cc-body"><canvas id="cQueue"></canvas></div>
+        </div>
+        <div class="chart-card" data-card="util">
+          <div class="cc-head"><b>Utilitas Server &amp; Komparasi Mode</b><small>Persentase waktu sibuk</small></div>
+          <div class="cc-body"><canvas id="cUtil"></canvas></div>
+        </div>
+        <div class="chart-card" data-card="cycle">
+          <div class="cc-head"><b>Komposisi Waktu per Mobil</b><small>Tunggu vs Servis (menit)</small></div>
+          <div class="cc-body"><canvas id="cCycle"></canvas></div>
+        </div>
+        <div class="chart-card" data-card="hist">
+          <div class="cc-head"><b>Histogram Waktu di Sistem</b><small>Distribusi durasi total</small></div>
+          <div class="cc-body"><canvas id="cHist"></canvas></div>
+        </div>
+        <div class="chart-tip" id="chartTip"></div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: HITUNG MANUAL -->
+    <section class="scene r" data-scene="3">
+      <div class="scene-top">
+        <div>
+          <h1>Hitung Manual</h1>
+          <p class="scene-sub">Verifikasi aritmetika langkah demi langkah, tabel input manual, &amp; teori M/M/2</p>
+        </div>
+        <div class="seg-pills">
+          <button class="on" data-msub="trace">Trace &amp; Rumus</button>
+          <button data-msub="input">Input Manual</button>
+          <button data-msub="theory">Distribusi &amp; M/M/2</button>
+        </div>
+      </div>
+
+      <div class="manual-wrap" id="manualRoot">
+        <!-- Panel 1: Trace & Rumus Simulasi -->
+        <div class="mpanel on" data-mpanel="trace">
+          <div class="formula-grid" id="m-formulas"></div>
+          <div class="m-bar">
+            <span>Tabel Perhitungan DES per Entitas Mobil (klik baris untuk detail rumus)</span>
+            <button id="m-csv" class="btn-mini">⬇ Ekspor CSV</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="mtbl">
+              <thead>
+                <tr>
+                  <th>Mobil</th>
+                  <th>IAT</th>
+                  <th>Datang</th>
+                  <th>Daftar</th>
+                  <th>W<sub>df</sub></th>
+                  <th>Montir</th>
+                  <th>Perbaikan</th>
+                  <th>W<sub>mt</sub></th>
+                  <th>Bayar</th>
+                  <th>W<sub>by</sub></th>
+                  <th>Total W<sub>q</sub></th>
+                  <th>Di Sistem</th>
+                </tr>
+              </thead>
+              <tbody id="m-trace-body"></tbody>
+            </table>
+          </div>
+          <div class="car-detail" id="m-car-detail"></div>
+        </div>
+
+        <!-- Panel 2: Worksheet Input Manual -->
+        <div class="mpanel" data-mpanel="input">
+          <div class="m-bar wrap">
+            <div class="m-actions">
+              <button id="m-add-row" class="btn-mini">+ Tambah Mobil</button>
+              <button id="m-load-sim" class="btn-mini">Ambil dari Simulasi</button>
+              <button id="m-reset-rows" class="btn-mini">Reset Contoh</button>
+              <label class="toggle-pill small"><input id="m-shared" type="checkbox"><span>Kasir =
+                  Resepsionis</span></label>
+            </div>
+            <button id="m-play-sim" class="btn-dark small">▶ Simulasikan Data Ini</button>
+          </div>
+          <div class="m-summary" id="m-input-summary"></div>
+          <div class="tbl-wrap tall">
+            <table class="mtbl edit">
+              <thead>
+                <tr>
+                  <th>Mobil</th>
+                  <th>IAT (m)</th>
+                  <th>t<sub>datang</sub></th>
+                  <th>S<sub>daftar</sub></th>
+                  <th>Daftar</th>
+                  <th>S<sub>perbaikan</sub></th>
+                  <th>Montir &amp; Jadwal</th>
+                  <th>S<sub>bayar</sub></th>
+                  <th>t<sub>keluar</sub></th>
+                  <th>Total W<sub>q</sub></th>
+                  <th>Di Sistem</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="m-input-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel 3: Rumus Distribusi & Teori M/M/2 -->
+        <div class="mpanel" data-mpanel="theory">
+          <div class="theory-grid">
+            <div class="tcard">
+              <h3>1. Pembangkitan Eksponensial (IAT)</h3>
+              <div class="tinputs">
+                <label>Mean μ (mnt)<input id="d-exp-mean" type="number" step="0.5" min="0.5" value="10"></label>
+                <label>Angka Acak U<input id="d-exp-u" type="number" step="0.01" min="0.001" max="0.999"
+                    value="0.42"></label>
+              </div>
+              <div class="tout" id="d-exp-out"></div>
+            </div>
+
+            <div class="tcard">
+              <h3>2. Pembangkitan Triangular (Servis)</h3>
+              <div class="tinputs">
+                <label>Min (a)<input id="d-tri-a" type="number" step="0.5" value="6"></label>
+                <label>Modus (c)<input id="d-tri-c" type="number" step="0.5" value="12"></label>
+                <label>Maks (b)<input id="d-tri-b" type="number" step="0.5" value="27"></label>
+                <label>Angka Acak U<input id="d-tri-u" type="number" step="0.01" min="0.001" max="0.999"
+                    value="0.65"></label>
+              </div>
+              <div class="tout" id="d-tri-out"></div>
+            </div>
+          </div>
+
+          <div class="tcard full">
+            <div class="thead-row">
+              <h3>3. Perbandingan Analitik Antrean M/M/2 (Erlang-C) vs Simulasi DES</h3>
+              <small>M/M/2 mengasumsikan kedatangan &amp; perbaikan Eksponensial steady-state tanpa tahap
+                resepsionis/kasir</small>
+            </div>
+            <div class="tbl-wrap">
+              <table class="mtbl">
+                <thead>
+                  <tr>
+                    <th>Metrik Performa</th>
+                    <th>Teori Analitik (M/M/2)</th>
+                    <th>Hasil Simulasi DES</th>
+                  </tr>
+                </thead>
+                <tbody id="m-mm2-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: EVENT LOG -->
+    <section class="scene r" data-scene="4">
+      <div class="scene-top">
+        <div>
+          <h1>Event Log</h1>
+          <p class="scene-sub">Kronologi event calendar yang diproses mesin Discrete-Event Simulation</p>
+        </div>
+        <div class="log-controls">
+          <div class="seg-pills" id="logFilters">
+            <button class="on" data-ev="ALL">Semua</button>
+            <button data-ev="ARR">Arrival</button>
+            <button data-ev="REG_END">Daftar</button>
+            <button data-ev="REP_END">Perbaikan</button>
+            <button data-ev="PAY_END">Departure</button>
+          </div>
+          <input id="logSearch" class="search-pill" type="search" placeholder="Cari #mobil...">
+        </div>
+      </div>
+
+      <div class="logw">
+        <table>
+          <thead>
+            <tr>
+              <th>Clock (mnt)</th>
+              <th>Event</th>
+              <th>Mobil</th>
+              <th>Antri Daftar</th>
+              <th>Ruang Tunggu</th>
+              <th>Antri Bayar</th>
+              <th>Dalam Sistem</th>
+            </tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom 3-Column Editorial Stats Bar (matches Video Footer) -->
+    <footer class="stats" id="stats"></footer>
+  </main>
+
+  <script src="sim.js"></script>
+  <script src="workshop.js"></script>
+  <script src="charts.js"></script>
+  <script src="manual.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
